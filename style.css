@@ -1,0 +1,461 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #0f0f0f;
+    color: #fff;
+  }
+  
+  #topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background-color: #07090f;
+    border-bottom: 1px solid #333;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    height: 120px;
+  }
+
+  .logo img {
+    height: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    border-radius: 1;
+  }
+
+  .botoes .btn {
+    margin-left: 10px;
+    padding: 10px 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .btn.entrar {
+    background-color: #333;
+    color: #fff;
+  }
+  
+  .btn.cadastrar {
+    background-color: #ff4747;
+    color: #fff;
+  }
+  
+  .container {
+    display: flex;
+    min-height: calc(100vh - 80px);
+  }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: black;
+    border: 2px solid #e70000;
+    border-radius: 12px;
+    width: 850px;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .banner img {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    border-radius: 70px;
+  }
+
+  .texto-banner {
+    flex: 1;
+    color: #fff;
+  }
+
+  .texto-banner h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #ff4747;
+  }
+
+  .texto-banner p {
+   color: #ccc;
+   margin-bottom: 15px;
+  }
+
+  .btn-banner {
+    background-color: #ff4747;
+    color: white;
+    padding: 10px 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn-banner:hover {
+    background-color: #e63b3b;
+  }
+
+
+  
+  .menu-jogos {
+    width: 220px;
+    background-color: #141414;
+    padding: 20px;
+    border-right: 1px solid #333;
+  }
+  
+  .menu-jogos h2 {
+    color: #ff4747;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  
+  .menu-jogos ul {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .menu-jogos ul li {
+    padding: 10px 5px;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  
+  .menu-jogos ul li:hover {
+    background-color: #2a2a2a;
+  }
+  
+  .conteudo {
+    flex: 1;
+    padding: 40px;
+  }
+  
+  .conteudo h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .conteudo p {
+    color: #ccc;
+    margin-bottom: 20px;
+  }
+  
+  .banner img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #000;
+  }
+  
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #999;
+    background-color: #111;
+    border-top: 1px solid #333;
+  }
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+  }
+  
+  .modal-content {
+    background-color: #1c1c1c;
+    padding: 30px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px #000;
+  }
+  
+  .modal-content input {
+    width: 100%;
+    margin: 10px 0;
+    padding: 12px;
+    background: #333;
+    border: none;
+    border-radius: 5px;
+    color: white;
+  }
+  
+  .modal-content input::placeholder {
+    color: #aaa;
+  }
+  
+  .modal-content h2 {
+    margin-bottom: 20px;
+    color: #ff4747;
+  }
+  
+  .modal .fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  background-color: #ff4747;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  }
+
+  .modal .fechar:hover {
+  background-color: #dd2222;
+  }
+  
+  .oculto {
+    display: none;
+  }
+  
+  .usuario-logado {
+    font-weight: 600;
+    margin-left: 15px;
+    color: #fff;
+  }
+  
+  .perfil {
+    padding: 20px;
+    background: #f4f4f4;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: 30px auto;
+  }
+  
+  .foto-preview img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 10px;
+  }
+  
+@media (max-width: 768px) {
+  #topo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .botoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+  }
+
+  .menu-jogos {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #333;
+  }
+
+  .conteudo {
+    padding: 20px;
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .modal .fechar {
+    top: 10px;
+    right: 20px;
+  }
+
+}
+.perfil {
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    padding: 30px;
+    max-width: 500px;
+    margin: 40px auto;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
+  }
+  
+  .perfil h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #fff;
+  }
+
+  .fechar-perfil {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+    background-color: #ff4747;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+  }
+
+  .fechar-perfil:hover {
+    background-color: #dd2222;
+  }
+
+  .perfil {
+    position: relative;
+  }
+  
+  .foto-preview img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #e50914;
+    margin-bottom: 15px;
+  }
+  
+  .perfil input[type="file"] {
+    margin-bottom: 15px;
+    color: white;
+  }
+  
+  .perfil input[type="text"],
+  .perfil input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: #333;
+    color: white;
+  }
+  
+  .perfil button {
+    background-color: #e50914;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 5px;
+  }
+  
+  .perfil button:hover {
+    background-color: #ff1e26;
+  }
+  #fotoPerfil{
+    background-color: #e63b3b;
+    border-radius: 5px;
+    border-color: white;
+  }
+  #bannerImage{
+    border: none;
+  }
+.jogo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 15, 15, 0.9);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .jogo-conteudo {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    color: white;
+    animation: aparecer 0.3s ease-in-out;
+  }
+  
+  .jogo-conteudo h2 {
+    margin-bottom: 20px;
+    color: #ff4747;
+  }
+  
+  .campo {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .celula {
+    width: 60px;
+    height: 60px;
+    background-color: #333;
+    border: 2px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 24px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  
+  .celula:hover {
+    background-color: #444;
+  }
+  
+  .celula.revelada {
+    background-color: #222;
+    border-color: #777;
+    cursor: default;
+  }
+  
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .oculto{
+    display: none;
+  }
+  

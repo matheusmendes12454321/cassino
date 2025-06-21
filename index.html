@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RedJack - Página Inicial</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <header id="topo">
+    <div class="logo">
+      <img src="em.png" alt="Logo RedJack"/>
+    </div>
+    <div class="botoes">
+      <button class="btn login-btn">Entrar</button> 
+      <button class="btn cadastrar-btn">Cadastrar</button>
+      <div id="areaUsuario" class="oculto">
+        <span id="nomeUsuario"></span>
+        <button class="btn" onclick="abrirPerfil()">Ver Perfil</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="menu-jogos">
+      <h2>Jogos</h2>
+      <ul>
+        <li onclick="abrirJogo('crash')">Crash</li>
+        <li onclick="abrirJogo('roleta')">Roleta</li>
+        <li onclick="abrirJogo('mines')">Mines</li>
+        <li onclick="abrirJogo('dice')">Dice</li>
+      </ul>
+    </aside>
+
+    <main class="conteudo">
+      <h1>Bem-vindo à RedJack</h1>
+      <p>Explore os jogos disponíveis no menu ao lado e aproveite a experiência.</p>
+      <div class="banner">
+        <img src="banner1.jpeg" alt="Banner de promoção" id="bannerImage" />
+      </div>
+    </main>
+
+    <div id="perfil" class="perfil oculto">
+      <h2>Meu Perfil</h2>
+      <button class="fechar fechar-perfil" onclick="abrirPerfil()">X</button>
+      <div class="foto-preview">
+        <img id="fotoPreview" src="https://via.placeholder.com/100" alt="Foto de Perfil" />
+      </div>
+      <input type="file" id="fotoPerfil" accept="image/*" />
+      <input id="nomePerfil" type="text" placeholder="Nome" />
+      <input id="emailPerfil" type="email" placeholder="Email" disabled />
+      <button onclick="salvarPerfil()">Salvar Alterações</button>
+      <button onclick="deslogar()">Sair da Conta</button>
+    </div> 
+  </div>
+
+  <!-- MODAIS -->
+  <div id="loginModal" class="modal oculto">
+    <div class="modal-content">
+      <span class="fechar">X</span>
+      <input id="emailLogin" type="email" placeholder="Email" />
+      <input id="senhaLogin" type="password" placeholder="Senha" />
+      <button class="btn" onclick="entrarUsuario()">Entrar</button>
+    </div>
+  </div>
+
+  <div id="cadastroModal" class="modal oculto">
+    <div class="modal-content">
+      <span class="fechar">X</span>
+      <h2>Cadastrar</h2>
+      <input id="nomeCadastro" type="text" placeholder="Nome completo" />
+      <input id="emailCadastro" type="email" placeholder="Email" />
+      <input id="senhaCadastro" type="password" placeholder="Senha" />
+      <button class="btn" onclick="cadastrarUsuario()">Cadastrar</button>
+    </div>
+  </div>
+
+  <div id="jogoMines" class="jogo oculto">
+    <div class="jogo-conteudo">
+      <h2>💣 Jogo Mines</h2>
+      <div id="campoMinado" class="campo"></div>
+      <button onclick="fecharJogo()">Fechar</button>
+    </div>
+  </div>
+  
+
+  <footer>
+    <p>&copy; 2025 <b>RedJack</b> | Modelo educacional.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
