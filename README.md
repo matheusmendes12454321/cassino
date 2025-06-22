@@ -34,8 +34,8 @@ cd cassino
 - Clique em **Install** para instalar a extensão.
 
 ## 5: Rodar o Live Server
-- Com a pasta do projeto aberta, abra o arquivo ```index.html.```
-- Clique com o botão direito na área de código do ```index.html.```
+- Com a pasta do projeto aberta, abra o arquivo ```index.html```
+- Clique com o botão direito na área de código do ```index.html```
 - Selecione "**Open with Live Server**".
 - O navegador vai abrir automaticamente com o projeto rodando localmente em um servidor.
 
