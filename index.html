@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RedJack - Página Inicial</title>
   <link rel="stylesheet" href="/style/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
 </head>
+
 <body>
   <header id="topo">
     <div class="logo">
-      <img src="/assets/img/logo.svg" alt="Logo RedJack"/>
+      <img src="/assets/img/logo.svg" alt="Logo RedJack" />
     </div>
     <div class="botoes">
-      <a class="btn login-btn" href="" style="text-decoration: none; cursor: pointer; padding: 0 20px; font-size: 12px; font-weight: 600; color:#fff;">Entrar</a>
-      <button class="btn cadastrar-btn" style="background-color: rgb(241, 44, 76); color: white; border-radius: 4px;">Cadastrar</button>
+      <a class="btn login-btn" onclick="entrarUsuario()"
+        style="text-decoration: none; cursor: pointer; padding: 0 20px; font-size: 12px; font-weight: 600; color:#fff;">Entrar</a>
+      <button class="btn cadastrar-btn" onclick="cadastrarUsuario()"
+        style="background-color: rgb(241, 44, 76); color: white; border-radius: 4px;">Cadastrar</button>
       <div id="areaUsuario" class="oculto">
         <span id="nomeUsuario"></span>
         <button class="btn" onclick="abrirPerfil()">Ver Perfil</button>
@@ -52,16 +56,17 @@
       <input id="emailPerfil" type="email" placeholder="Email" disabled />
       <button onclick="salvarPerfil()">Salvar Alterações</button>
       <button onclick="deslogar()">Sair da Conta</button>
-    </div> 
+    </div>
   </div>
 
   <!-- MODAIS -->
   <div id="loginModal" class="modal oculto">
     <div class="modal-content">
       <span class="fechar">X</span>
+      <h2>Login</h2>
       <input id="emailLogin" type="email" placeholder="Email" />
       <input id="senhaLogin" type="password" placeholder="Senha" />
-      <button class="btn" onclick="entrarUsuario()">Entrar</button>
+      <button class="btn-login" onclick="entrarUsuario()">Entrar</button>
     </div>
   </div>
 
@@ -72,7 +77,7 @@
       <input id="nomeCadastro" type="text" placeholder="Nome completo" />
       <input id="emailCadastro" type="email" placeholder="Email" />
       <input id="senhaCadastro" type="password" placeholder="Senha" />
-      <button class="btn" onclick="cadastrarUsuario()">Cadastrar</button>
+      <button class="btn-cadastro" onclick="cadastrarUsuario()">Cadastrar</button>
     </div>
   </div>
 
@@ -83,7 +88,7 @@
       <button onclick="fecharJogo()">Fechar</button>
     </div>
   </div>
-  
+
 
   <footer>
     <p>&copy; 2025 <b>RedJack</b> | Modelo educacional.</p>
@@ -91,4 +96,5 @@
 
   <script src="/script/script.js"></script>
 </body>
+
 </html>
