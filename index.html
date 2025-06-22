@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>RedJack - Página Inicial</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/style/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
 </head>
 <body>
   <header id="topo">
     <div class="logo">
-      <img src="em.png" alt="Logo RedJack"/>
+      <img src="/assets/img/logo.svg" alt="Logo RedJack"/>
     </div>
     <div class="botoes">
-      <button class="btn login-btn">Entrar</button> 
-      <button class="btn cadastrar-btn">Cadastrar</button>
+      <a class="btn login-btn" href="" style="text-decoration: none; cursor: pointer; padding: 0 20px; font-size: 12px; font-weight: 600; color:#fff;">Entrar</a>
+      <button class="btn cadastrar-btn" style="background-color: rgb(241, 44, 76); color: white; border-radius: 4px;">Cadastrar</button>
       <div id="areaUsuario" class="oculto">
         <span id="nomeUsuario"></span>
         <button class="btn" onclick="abrirPerfil()">Ver Perfil</button>
@@ -37,7 +37,7 @@
       <h1>Bem-vindo à RedJack</h1>
       <p>Explore os jogos disponíveis no menu ao lado e aproveite a experiência.</p>
       <div class="banner">
-        <img src="banner1.jpeg" alt="Banner de promoção" id="bannerImage" />
+        <img src="/assets/img/banner1.jpeg" alt="Banner de promoção" id="bannerImage" />
       </div>
     </main>
 
@@ -89,6 +89,6 @@
     <p>&copy; 2025 <b>RedJack</b> | Modelo educacional.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/script/script.js"></script>
 </body>
 </html>
