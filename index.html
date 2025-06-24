@@ -56,6 +56,7 @@
       <input id="emailPerfil" type="email" placeholder="Email" disabled />
       <button onclick="salvarPerfil()">Salvar Alterações</button>
       <button onclick="deslogar()">Sair da Conta</button>
+
     </div>
   </div>
 
@@ -84,10 +85,22 @@
   <div id="jogoMines" class="jogo oculto">
     <div class="jogo-conteudo">
       <h2>💣 Jogo Mines</h2>
+  
+      <div class="apostas">
+        <h3>💎 Aposta com Diamantes</h3>
+        <p class="saldo">Seu saldo: <span id="saldoUsuario">0</span> 💎</p>
+        <input type="number" id="valorAposta" min="1" placeholder="Valor" />
+        <button class="btn-apostar" onclick="apostarMines()">Apostar</button>
+    </div>
+    
+      <button onclick="iniciarMines()">Jogar</button>
+  
       <div id="campoMinado" class="campo"></div>
       <button onclick="fecharJogo()">Fechar</button>
     </div>
   </div>
+  
+  
 
 
   <footer>
