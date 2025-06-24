@@ -26,8 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (usuarioLogado) {
         mostrarPerfil();
     }
-
-    // Removido: abrirJogoMines();
 });
 
 // Cadastro
@@ -37,20 +35,20 @@ function cadastrarUsuario() {
     const senha = document.getElementById("senhaCadastro").value;
 
     if (!nome || !email || !senha) {
-        alert("Por favor, preencha todos os campos.");
+        alert("Preencha todos os campos.");
         return;
     }
 
     let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-    if (usuarios.some((usuario) => usuario.email === email)) {
-        alert("Já existe um usuário cadastrado com este e-mail.");
+    if (usuarios.some((u) => u.email === email)) {
+        alert("Usuário já existe.");
         return;
     }
 
-    const novoUsuario = { nome, email, senha };
+    const novoUsuario = { nome, email, senha, saldo: 100, fotoPerfil: "" };
     usuarios.push(novoUsuario);
     localStorage.setItem("usuarios", JSON.stringify(usuarios));
-    alert("Usuário cadastrado com sucesso!");
+    alert("Cadastro realizado com sucesso!");
     limparCampos();
     document.getElementById("cadastroModal").classList.add("oculto");
 }
@@ -60,140 +58,128 @@ function entrarUsuario() {
     const email = document.getElementById("emailLogin").value.trim();
     const senha = document.getElementById("senhaLogin").value;
 
-    if (!email || !senha) {
-        alert("Por favor, preencha todos os campos.");
-        return;
-    }
-
     const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
-    const usuario = usuarios.find(
-        (usuario) => usuario.email === email && usuario.senha === senha
-    );
+    const usuario = usuarios.find((u) => u.email === email && u.senha === senha);
 
     if (!usuario) {
-        alert("E-mail ou senha incorretos.");
+        alert("Usuário ou senha incorretos.");
         return;
     }
 
     localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
-    alert(`Bem-vindo, ${usuario.nome}!`);
+    mostrarPerfil();
     limparCampos();
     document.getElementById("loginModal").classList.add("oculto");
-    mostrarPerfil();
 }
 
-// Mostrar perfil
+// Perfil
 function mostrarPerfil() {
     const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
-    if (!usuario) return;
-
     document.getElementById("nomePerfil").value = usuario.nome;
     document.getElementById("emailPerfil").value = usuario.email;
-
-    document.getElementById("fotoPreview").src =
-        usuario.fotoPerfil || "https://via.placeholder.com/100";
-
-    document.getElementById("nomeUsuario").textContent = `👤 ${usuario.nome}`;
+    document.getElementById("fotoPreview").src = usuario.fotoPerfil || "https://via.placeholder.com/100";
+    document.getElementById("nomeUsuario").textContent = "👤 " + usuario.nome;
     document.getElementById("areaUsuario").classList.remove("oculto");
     document.querySelector(".login-btn").classList.add("oculto");
     document.querySelector(".cadastrar-btn").classList.add("oculto");
-    document.getElementById("perfil").classList.add("oculto");
+    atualizarSaldo();
+}
+
+function atualizarSaldo() {
+    const usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    if (usuario && document.getElementById("saldoUsuario")) {
+        document.getElementById("saldoUsuario").textContent = usuario.saldo;
+    }
 }
 
 function abrirPerfil() {
-    const perfil = document.getElementById("perfil");
-    perfil.classList.toggle("oculto");
+    document.getElementById("perfil").classList.toggle("oculto");
 }
 
 function deslogar() {
     localStorage.removeItem("usuarioLogado");
-    document.querySelector(".login-btn").classList.remove("oculto");
-    document.querySelector(".cadastrar-btn").classList.remove("oculto");
-    document.getElementById("areaUsuario").classList.add("oculto");
-    document.getElementById("perfil").classList.add("oculto");
     location.reload();
 }
 
 function salvarPerfil() {
     const nome = document.getElementById("nomePerfil").value.trim();
-    const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado"));
-    const usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+    const fileInput = document.getElementById("fotoPerfil").files[0];
+    let usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
 
     if (!nome) {
-        alert("Nome não pode ser vazio.");
+        alert("Nome não pode estar vazio.");
         return;
     }
 
-    usuarioLogado.nome = nome;
+    usuario.nome = nome;
 
-    const fileInput = document.getElementById("fotoPerfil");
-    const file = fileInput.files[0];
-
-    if (file) {
+    if (fileInput) {
         const reader = new FileReader();
         reader.onload = function (e) {
-            usuarioLogado.fotoPerfil = e.target.result;
-            atualizarUsuario(usuarioLogado, usuarios);
-            document.getElementById("fotoPreview").src =
-                usuarioLogado.fotoPerfil;
+            usuario.fotoPerfil = e.target.result;
+            atualizarDadosUsuario(usuario, usuarios);
         };
-        reader.readAsDataURL(file);
+        reader.readAsDataURL(fileInput);
     } else {
-        atualizarUsuario(usuarioLogado, usuarios);
+        atualizarDadosUsuario(usuario, usuarios);
     }
 }
 
-function atualizarUsuario(usuarioAtualizado, usuarios) {
-    const index = usuarios.findIndex(
-        (u) => u.email === usuarioAtualizado.email
-    );
-    if (index !== -1) {
-        usuarios[index] = usuarioAtualizado;
-        localStorage.setItem("usuarios", JSON.stringify(usuarios));
-        localStorage.setItem(
-            "usuarioLogado",
-            JSON.stringify(usuarioAtualizado)
-        );
-        alert("Perfil atualizado com sucesso!");
-        mostrarPerfil();
-    }
+function atualizarDadosUsuario(usuario, usuarios) {
+    const index = usuarios.findIndex((u) => u.email === usuario.email);
+    usuarios[index] = usuario;
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
+    alert("Perfil atualizado!");
+    mostrarPerfil();
 }
 
 function limparCampos() {
-    const ids = [
-        "nomeCadastro",
-        "emailCadastro",
-        "senhaCadastro",
-        "emailLogin",
-        "senhaLogin",
-    ];
-    ids.forEach((id) => {
-        const campo = document.getElementById(id);
-        if (campo) campo.value = "";
+    ["nomeCadastro", "emailCadastro", "senhaCadastro", "emailLogin", "senhaLogin"].forEach((id) => {
+        document.getElementById(id).value = "";
     });
 }
 
-// Abre o jogo Mines
+// Jogo Mines
 function abrirJogo(nomeJogo) {
     if (nomeJogo === "mines") {
         document.getElementById("jogoMines").classList.remove("oculto");
-        gerarCampoMinado();
+        atualizarSaldo();
     } else {
-        alert(`O jogo "${nomeJogo}" ainda está em desenvolvimento.`);
+        alert(`O jogo "${nomeJogo}" ainda não está disponível.`);
     }
-}
-
-function abrirJogoMines() {
-    const jogoDiv = document.getElementById("jogoMines");
-    jogoDiv.classList.remove("oculto");
-    gerarCampoMinado();
 }
 
 function fecharJogo() {
     document.getElementById("jogoMines").classList.add("oculto");
 }
 
-function gerarCampoMinado() {
+function apostarMines() {
+    const valor = parseInt(document.getElementById("valorAposta").value);
+    let usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+    if (!valor || valor <= 0) {
+        alert("Valor inválido.");
+        return;
+    }
+
+    if (valor > usuario.saldo) {
+        alert("Saldo insuficiente.");
+        return;
+    }
+
+    usuario.saldo -= valor;
+    localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
+    const index = usuarios.findIndex((u) => u.email === usuario.email);
+    usuarios[index] = usuario;
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+    atualizarSaldo();
+    gerarCampoMinado(valor);
+}
+
+function gerarCampoMinado(valorAposta) {
     const campo = document.getElementById("campoMinado");
     campo.innerHTML = "";
     campo.style.display = "grid";
@@ -203,12 +189,12 @@ function gerarCampoMinado() {
     for (let i = 0; i < 25; i++) {
         const celula = document.createElement("div");
         celula.classList.add("celula");
-        celula.addEventListener("click", () => revelarCelula(celula));
+        celula.addEventListener("click", () => revelarCelula(celula, valorAposta));
         campo.appendChild(celula);
     }
 }
 
-function revelarCelula(celula) {
+function revelarCelula(celula, valorAposta) {
     if (celula.classList.contains("revelada")) return;
 
     celula.classList.add("revelada");
@@ -216,22 +202,28 @@ function revelarCelula(celula) {
     celula.textContent = isBomba ? "💣" : "💎";
     celula.style.backgroundColor = isBomba ? "#e74c3c" : "#27ae60";
 
+    let usuario = JSON.parse(localStorage.getItem("usuarioLogado"));
+    let usuarios = JSON.parse(localStorage.getItem("usuarios")) || [];
+
     if (isBomba) {
-        alert("Você perdeu! Clique em fechar para tentar novamente.");
+        alert("💥 Você perdeu a rodada!");
         revelarTodasBombas();
+    } else {
+        usuario.saldo += valorAposta * 1.5;
+        localStorage.setItem("usuarioLogado", JSON.stringify(usuario));
+        const index = usuarios.findIndex((u) => u.email === usuario.email);
+        usuarios[index] = usuario;
+        localStorage.setItem("usuarios", JSON.stringify(usuarios));
+        atualizarSaldo();
+        alert("🎉 Você ganhou o dobro!");
     }
 }
 
 function revelarTodasBombas() {
-    const celulas = document.querySelectorAll("#campoMinado .celula");
-    celulas.forEach((celula) => {
-        if (!celula.classList.contains("revelada")) {
-            const isBomba = Math.random() < 0.2;
-            if (isBomba) {
-                celula.textContent = "💣";
-                celula.style.backgroundColor = "#e74c3c";
-                celula.classList.add("revelada");
-            }
-        }
+    document.querySelectorAll("#campoMinado .celula:not(.revelada)").forEach((celula) => {
+        const isBomba = Math.random() < 0.2;
+        celula.textContent = isBomba ? "💣" : "💎";
+        celula.style.backgroundColor = isBomba ? "#e74c3c" : "#27ae60";
+        celula.classList.add("revelada");
     });
 }
