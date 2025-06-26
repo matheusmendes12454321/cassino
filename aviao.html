@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator</title>
+    <link rel="stylesheet" href="aviao.css">
+</head>
+<body>
+    <div id="tudo">
+        <h1 id="info"></h1>
+        <div id="caminho">
+            <img src="aviao_png.png" alt="" id="aviao">
+            <button id="finalizar" onclick="retirar()">Finalizar</button>
+        </div>
+
+        <div id="botoes">
+            <input type="number" placeholder="Coloque sua aposta" id="aposta">
+            <button id="play">Começar</button>
+        </div>
+        <div id="vitoria">
+            <h1 id="msg_ganho"></h1>
+            <button id="sacar">Sacar</button>
+            <a href="aviao.html"><button class="denovo">Jogar Novamente</button></a>
+        </div>
+        <div id="derrota">
+            <h1>Você perdeu tudo</h1>
+            <a href="./cassino-main/cassino-main/index.html"><button id="sair">Sair</button></a>
+            <a href="aviao.html"><button class="denovo">Jogar Novamente</button></a>
+        </div>
+    </div>
+    
+
+
+    <script src="aviao.js"></script>
+</body>
+</html>
