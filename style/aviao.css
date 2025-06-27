@@ -9,9 +9,9 @@ body {
 #aviao{
     max-width: 150px;
     max-height: 150px;
-    border: 1px solid red;
     position: absolute;
-    top: 50%;
+    top: 70%;
+    transform: rotateX('45deg');
 }
 #tudo{
     background-color: #272525;
@@ -24,7 +24,7 @@ body {
     display: none;
     width: 100%;
     height: 100%;
-
+    border-bottom: 10px solid white;
 }
 #botoes{
     display: flex;
@@ -90,4 +90,13 @@ input{
     border-radius: 5px;
     background-color: #333;
     color: white;
+}
+
+.rastro{
+    width: 15px;
+    height: 10px;
+    background-color: red;
+    position: absolute;
+    border-top-left-radius: 3px;
+    border-bottom-right-radius: 3px;
 }
