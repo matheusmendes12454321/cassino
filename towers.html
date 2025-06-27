@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Towers - Jogo de Cassino</title>
+  <link rel="stylesheet" href="style/towers.css">
+</head>
+<body>
+
+  <h1>Towers</h1>
+
+  <!-- Tela inicial -->
+  <div id="start-screen" class="screen">
+    <label>
+      Valor da Aposta:
+      <input type="number" id="bet-input" value="10" min="1" step="0.01"/>
+    </label>
+    <label>
+      Nível de Dificuldade:
+      <select id="difficulty-select">
+        <option value="easy">Fácil</option>
+        <option value="medium">Médio</option>
+        <option value="hard">Difícil</option>
+      </select>
+    </label>
+    <button onclick="startGame()">Iniciar Jogo</button>
+  </div>
+
+  <!-- Tela do jogo -->
+  <div id="game-screen" class="screen" style="display:none;">
+    <p>Aposta: <strong id="current-bet">0.00</strong></p>
+    <p>Multiplicador: <strong id="current-multiplier">1.00x</strong></p>
+    <p id="current-floor"></p>
+
+    <div class="tower" id="tower"></div>
+
+    <button id="cashout-button" onclick="cashOut()">Sacar Prêmio</button>
+
+    <div id="game-result" style="display:none; margin-top:1rem;">
+      <h2 id="result-message"></h2>
+      <p>Prêmio: <strong id="win-amount">0.00</strong></p>
+      <button onclick="restartGame()">Jogar Novamente</button>
+    </div>
+  </div>
+
+<script src="script/towers.js"></script>
+</body>
+</html>
