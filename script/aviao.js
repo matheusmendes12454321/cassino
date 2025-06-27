@@ -69,6 +69,13 @@ function aumentar() {
     const y = -0.5 * Math.sqrt(x) * 10;
     aviao.style.transform = `translate(${x}px, ${y}px)`;
 
+    let rastro = document.createElement('div')
+    rastro.setAttribute('class', 'rastro')
+    rastro.style.left = `${x}px`
+    rastro.style.bottom = `${-y + 150}px`
+    div_caminho.append(rastro)
+
+
     if (multiplicador >= fim || x > 600) final(false);
 }
 
