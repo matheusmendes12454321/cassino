@@ -65,14 +65,17 @@ function aumentar() {
     time += 1;
     info.textContent = multiplicador.toFixed(2);
 
-    const x = time * 10;
-    const y = -0.5 * Math.sqrt(x) * 10;
-    aviao.style.transform = `translate(${x}px, ${y}px)`;
+    const a = time / 2
+
+    const x = time * 15
+    const y = a**2
+    //const y = -0.5 * Math.sqrt(x) * 15
+    aviao.style.transform = `translate(${x}px, ${-y}px)`;
 
     let rastro = document.createElement('div')
     rastro.setAttribute('class', 'rastro')
     rastro.style.left = `${x}px`
-    rastro.style.bottom = `${-y + 150}px`
+    rastro.style.bottom = `${y + 150}px`
     div_caminho.append(rastro)
 
 
