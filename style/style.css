@@ -135,22 +135,27 @@ body {
 
 .banner {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    padding: 10px;
     background-color: #0f1923;
     border-radius: 12px;
     width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
+    max-width: 1000px;
+    margin: 20px auto;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .banner img {
-    width: 100%;
-    max-width: 850px;
+    max-width: 100%;
     height: auto;
+    display: block;
     border-radius: 10px;
     box-shadow: 0 0 10px #000;
+    object-fit: contain;
 }
+
 
 /* Perfil */
 .perfil {
@@ -529,4 +534,61 @@ footer {
 a{
     text-decoration: none;
     color: white;
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        max-height: 80px;
+    }
+
+    .botoes .btn {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+
+    .perfil {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .modal-content {
+        padding: 15px;
+    }
+
+    .conteudo h1 {
+        font-size: 24px;
+    }
+
+    .conteudo p {
+        font-size: 14px;
+    }
+
+    .campo {
+        grid-template-columns: repeat(4, 50px);
+        gap: 8px;
+    }
+
+    .celula {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+
+    .apostas input,
+    .apostas .btn-apostar,
+    .apostas .btn-fechar {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .btn-login,
+    .btn-cadastro {
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+
+    footer {
+        font-size: 12px;
+        padding: 15px;
+    }
 }
