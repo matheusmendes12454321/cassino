@@ -1,25 +1,24 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RedJack - Página Inicial</title>
-  <link rel="stylesheet" href="/style/style.css" />
+  <link rel="stylesheet" href="style/style.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
 </head>
-
 <body>
   <header id="topo">
     <div class="logo">
-      <img src="/assets/img/logo.svg" alt="Logo RedJack" />
+      <img src="assets/img/logo.svg" alt="Logo RedJack" />
     </div>
     <div class="botoes">
-      <a class="btn login-btn" onclick="entrarUsuario()"
+      <a class="btn login-btn" onclick="abrirLoginModal()"
         style="text-decoration: none; cursor: pointer; padding: 0 20px; font-size: 12px; font-weight: 600; color:#fff;">Entrar</a>
-      <button class="btn cadastrar-btn" onclick="cadastrarUsuario()"
+      <button class="btn cadastrar-btn" onclick="abrirCadastroModal()"
         style="background-color: rgb(241, 44, 76); color: white; border-radius: 4px;">Cadastrar</button>
       <div id="areaUsuario" class="oculto">
+        <p>Saldo: R$ <span class="saldoUsuario">0.00</span></p>
         <span id="nomeUsuario"></span>
         <button class="btn" onclick="abrirPerfil()">Ver Perfil</button>
       </div>
@@ -30,7 +29,7 @@
     <aside class="menu-jogos">
       <h2>Jogos</h2>
       <ul>
-        <li onclick="abrirJogo('crash')">Crash</li>
+        <a href="aviao.html"><li>Crash</li></a>
         <li onclick="abrirJogo('roleta')">Roleta</li>
         <li onclick="abrirJogo('mines')">Mines</li>
         <li onclick="abrirJogo('dice')">Dice</li>
@@ -41,7 +40,7 @@
       <h1>Bem-vindo à RedJack</h1>
       <p>Explore os jogos disponíveis no menu ao lado e aproveite a experiência.</p>
       <div class="banner">
-        <img src="/assets/img/banner1.jpeg" alt="Banner de promoção" id="bannerImage" />
+        <img src="assets/img/banner1.jpeg" alt="Banner de promoção" id="bannerImage" />
       </div>
     </main>
 
@@ -56,11 +55,10 @@
       <input id="emailPerfil" type="email" placeholder="Email" disabled />
       <button onclick="salvarPerfil()">Salvar Alterações</button>
       <button onclick="deslogar()">Sair da Conta</button>
-
     </div>
   </div>
 
-  <!-- MODAIS -->
+  <!-- Modais -->
   <div id="loginModal" class="modal oculto">
     <div class="modal-content">
       <span class="fechar">X</span>
@@ -85,29 +83,25 @@
   <div id="jogoMines" class="jogo oculto">
     <div class="jogo-conteudo">
       <h2>💣 Jogo Mines</h2>
-  
-      <div class="apostas">
-        <h3>💎 Aposta com Diamantes</h3>
-        <p class="saldo">Seu saldo: <span id="saldoUsuario">0</span> 💎</p>
-        <input type="number" id="valorAposta" min="1" placeholder="Valor" />
-        <button class="btn-apostar" onclick="apostarMines()">Apostar</button>
-    </div>
-    
-      <button onclick="iniciarMines()">Jogar</button>
-  
-      <div id="campoMinado" class="campo"></div>
-      <button onclick="fecharJogo()">Fechar</button>
+      <div class="mines-layout">
+        <div class="campo-minado-box">
+          <div id="campoMinado" class="campo"></div>
+        </div>
+        <div class="apostas">
+          <h3>💎 Aposta com Diamantes</h3>
+          <p>Saldo: R$ <span class="saldoUsuario">0.00</span></p>
+          <input type="number" id="valorAposta" min="1" placeholder="Valor" />
+          <button class="btn-apostar" onclick="apostarMines()">Apostar</button>
+        </div>
+      </div>
+      <button class="btn-fechar" onclick="fecharJogo()">Fechar</button>
     </div>
   </div>
-  
-  
-
 
   <footer>
-    <p>&copy; 2025 <b>RedJack</b> | Modelo educacional.</p>
+    <p>© 2025 <b>RedJack</b> | Modelo educacional.</p>
   </footer>
 
-  <script src="/script/script.js"></script>
+  <script src="script/script.js"></script>
 </body>
-
 </html>
