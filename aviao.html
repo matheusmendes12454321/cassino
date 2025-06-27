@@ -1,37 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aviator</title>
-    <link rel="stylesheet" href="style/aviao.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aviator</title>
+  <link rel="stylesheet" href="style/aviao.css" />
 </head>
 <body>
-    <div id="tudo">
-        <h1 id="info"></h1>
-        <div id="caminho">
-            <img src="assets/img/aviao.png" alt="" id="aviao">
-            <button id="finalizar" onclick="retirar()">Finalizar</button>
-        </div>
+  <div id="tudo">
+    <h1 id="info">1.00</h1>
 
-        <div id="botoes">
-            <input type="number" placeholder="Coloque sua aposta" id="aposta">
-            <button id="play">Começar</button>
-        </div>
-        <div id="vitoria">
-            <h1 id="msg_ganho"></h1>
-            <button id="sacar">Sacar</button>
-            <a href="aviao.html"><button class="denovo">Jogar Novamente</button></a>
-        </div>
-        <div id="derrota">
-            <h1>Você perdeu tudo</h1>
-            <a href="./cassino-main/cassino-main/index.html"><button id="sair">Sair</button></a>
-            <a href="aviao.html"><button class="denovo">Jogar Novamente</button></a>
-        </div>
+    <div id="caminho" style="display: none;">
+      <img src="assets/img/aviao.png" alt="Avião do jogo" id="aviao" />
+      <button id="finalizar" onclick="retirar()">Finalizar</button>
     </div>
-    
 
+    <div id="botoes">
+      <div class="apostas">
+        <h3>💎 Aposta com Diamantes</h3>
+        <p class="saldo">Saldo: R$ <span class="saldoUsuario">0.00</span> 💎</p>
+        <input type="number" id="valorAposta" min="1" placeholder="Valor da aposta" />
+        <button class="btn-apostar" onclick="apostarAviator()">Apostar</button>
+      </div>
+    </div>
 
-    <script src="script/aviao.js"></script>
+    <div id="vitoria">
+      <h1 id="msg_ganho">Você ganhou!</h1>
+      <a href="index.html"><button id="sacar">Sacar</button></a>
+      <button class="denovo">Jogar Novamente</button>
+    </div>
+
+    <div id="derrota">
+      <h1>Você perdeu tudo</h1>
+      <a href="index.html"><button id="sair">Sair</button></a>
+      <button class="denovo">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="script/aviao.js"></script>
 </body>
 </html>
