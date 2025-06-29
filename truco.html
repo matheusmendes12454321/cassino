@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truco</title>
+    <link rel="stylesheet" href="style/truco.css">
+</head>
+<body>
+    <div id="area_jogo">
+        <h1>jogo</h1>
+        <div id="score">
+            <p>Jogador : <span id="player">0</span> | Oponente : <span id="Oponente">0</span></p>
+        </div>
+        <div id="parte_oponent"></div>
+        <div id="mesa"></div>
+        <div id="parte_player"></div>
+
+        <div id="mensagem"></div>
+
+        <button onclick="iniciar_jogo()">Iniciar Rodada</button>
+        <button onclick="truco()">Truco</button>
+    </div>
+    <h1 id="test_mao1"></h1>
+    <h1 id="test_mao2"></h1>
+    <script src="script/truco.js"></script>
+</body>
+</html>

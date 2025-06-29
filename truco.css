@@ -1,0 +1,30 @@
+body{
+    background-color: green;
+}
+
+.cartas_div{
+    padding: 10px;
+    background-color: #fff;
+    height: 200px;
+    width: 100px;
+    text-align: center;
+    margin: 10px;
+    transition: box-shadow 0.3s;
+}
+.cartas_div:hover{
+    box-shadow: 10px 5px 5px black;
+}
+#parte_player{
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+#mesa{
+    display: flex;
+    padding: 10px;
+    background-color: rgb(10, 65, 10);
+    width: 200px;
+}
